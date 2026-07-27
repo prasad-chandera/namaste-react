@@ -1,5 +1,5 @@
 import React, { useState , useEffect} from "react";
-import RestaurantCard from './RestaurantCard'
+import RestaurantCard,{withPromotedLabel} from './RestaurantCard'
 import { Restaurant } from "../models/models";
 import Shimmer from "../Components/Shimmer";
 import {Link} from 'react-router'
@@ -9,6 +9,8 @@ const Body = () =>{
     const [searchText, setSearchText] = useState('') 
     const [filteredRestaurants, setFilteredRestaurants] = useState<Restaurant[]>([]) 
     const {onlineStatus} = useOnlineStatus()
+    const RestaurantCardPromoted = withPromotedLabel(RestaurantCard)
+    
     useEffect(()=>{
         fetchData()
     },[])
@@ -20,6 +22,7 @@ const Body = () =>{
         const restaurants = json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants ?? [];
         const resultData: Restaurant[] = restaurants.map((resInfo: { info: Restaurant }) => resInfo.info);
         setListOfRestaurants(resultData)
+        console.log(resultData)
         setFilteredRestaurants(resultData)
     }
     if(!onlineStatus){
@@ -31,8 +34,8 @@ const Body = () =>{
     return !listOfRestaurants?.length
         ? <Shimmer/>
         : (
-            <div className='body ' >
-                <div className='filter flex items-center m-4 mb-0 p-4' >
+            <div className='body flex flex-col items-center' >
+                <div className='filter flex items-center m-4 p-4' >
                     <div className="search " >
                         <input 
                             type="text" 
@@ -62,10 +65,17 @@ const Body = () =>{
 
                     </div>
                 </div>
-                <div className='res-container flex flex-wrap' >
+                <div className='res-container grid grid-cols-3 gap-10' >
                     {
-                        filteredRestaurants?.filter(item => item?.id !== "456789")?.map(restaurant => (
-                            <Link key={restaurant?.id} to={`/restaurant/${restaurant?.id}`} ><RestaurantCard  resData={restaurant}/></Link>
+                        filteredRestaurants?.filter(item => item?.id !== "456789")?.map((restaurant,index) => (
+                            <Link key={restaurant?.id} to={`/restaurant/${restaurant?.id}`} >
+                                {
+                                    [2,4]?.includes(index)
+                                    ? <RestaurantCardPromoted resData={restaurant}/>
+                                    : <RestaurantCard  resData={restaurant}/>
+                                }
+                                
+                            </Link>
                         ))
                     }
                     
