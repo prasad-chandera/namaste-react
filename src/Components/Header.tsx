@@ -1,11 +1,15 @@
-import React, { useState } from "react"
+import React, { useState , useContext} from "react"
 import { Link, NavLink } from "react-router";
 import { useOnlineStatus } from "../utils/useOnlineStatus";
 import logoUrl from '../assets/images/logo.png'
+import {UserContext} from "../utils/UserContext";
 
 const Header = () => {
     const [logBtn,setLogBtn] = useState('Log in')
     const {onlineStatus} = useOnlineStatus()
+    const userContext = useContext(UserContext)
+    const user = userContext?.user ?? 'Guest'
+    const login = userContext?.login
 
     const navLinkClass = ({ isActive }: { isActive: boolean }) =>
         isActive ? 'text-red-400 font-semibold' : 'hover:text-red-400 active:text-red-400';
@@ -36,7 +40,8 @@ const Header = () => {
                     </li>
                     <li className="px-4">Cart</li>
 
-                    <button onClick={() => setLogBtn(logBtn === 'Log in' ? 'Log out' : 'Log in')}>{logBtn}</button>
+                    <button className="px-4" onClick={() => setLogBtn(logBtn === 'Log in' ? 'Log out' : 'Log in')}>{logBtn}</button>
+                    <li onClick={() => login?.('Prasad')}>{user}</li>
                 </ul>
             </div>
             
