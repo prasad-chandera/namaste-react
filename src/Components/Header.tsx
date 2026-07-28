@@ -1,11 +1,14 @@
 import React, { useState } from "react"
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { useOnlineStatus } from "../utils/useOnlineStatus";
 import logoUrl from '../assets/images/logo.png'
 
 const Header = () => {
     const [logBtn,setLogBtn] = useState('Log in')
     const {onlineStatus} = useOnlineStatus()
+
+    const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+        isActive ? 'text-red-400 font-semibold' : 'hover:text-red-400 active:text-red-400';
 
     return (
         <div className='flex justify-between items-center  bg-pink-100 shadow-lg p-2 sticky top-0 left-0 z-1 ' >
@@ -19,24 +22,21 @@ const Header = () => {
             
             <div>
                 <ul className="mx-4 flex justify-between items-center" >
-                    <li className="px-4 " >
-                        <Link to='/' className="hover:text-red-400  active:text-red-400 ">Home</Link>
-                    </li>
-                    <li className="px-4" >
-                        <Link to='/about' className="hover:text-red-400  active:text-red-400 " >About us</Link>
-                        
-                    </li >
                     <li className="px-4">
-                        <Link to='/contact' className="hover:text-red-400  active:text-red-400 " >Contact Us</Link>
-                        
+                        <NavLink to='/' className={navLinkClass} end>Home</NavLink>
                     </li>
                     <li className="px-4">
-                        <Link to='/grocery' className="hover:text-red-400  active:text-red-400 " >Grocery</Link>
-                        
+                        <NavLink to="/about" className={navLinkClass}>About us</NavLink>
                     </li>
-                    <li className="px-4"  >Cart</li>
+                    <li className="px-4">
+                        <NavLink to='/contact' className={navLinkClass}>Contact Us</NavLink>
+                    </li>
+                    <li className="px-4">
+                        <NavLink to='/grocery' className={navLinkClass}>Grocery</NavLink>
+                    </li>
+                    <li className="px-4">Cart</li>
 
-                    <button  onClick={()=>{setLogBtn(logBtn === 'Log in' ?'Log out' : 'Log in')}} >{logBtn}</button>
+                    <button onClick={() => setLogBtn(logBtn === 'Log in' ? 'Log out' : 'Log in')}>{logBtn}</button>
                 </ul>
             </div>
             
