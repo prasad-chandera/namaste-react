@@ -10,6 +10,7 @@ import Error from "./Components/Error";
 import RestaurantMenu from "./Components/RestaurantMenu";
 // import Grocery from "./Components/Grocery";
 import UserContextProvider from "./utils/UserContext";
+
 const Grocery = lazy(() => import('./Components/Grocery'))
 const About = lazy( () => import('./Components/About'))
 
