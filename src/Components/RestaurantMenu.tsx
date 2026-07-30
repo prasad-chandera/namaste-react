@@ -14,7 +14,6 @@ const RestaurantMenu = () => {
     
     const {name, cuisines, costForTwo} = resInfo?.cards?.[2]?.card?.card?.info
     
-    const menuGroupCards = resInfo?.cards?.[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards
     const categories = resInfo?.cards?.[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards?.filter((item: any) => item?.card?.card?.["@type"] === "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory")
 
 
@@ -25,23 +24,6 @@ const RestaurantMenu = () => {
             {
                 categories?.map((category:any)=><RestaurantCategory data={category?.card?.card} key={category?.card?.card?.title}/>)
             }
-            {/* {
-                menuGroupCards?.map((cardItem:any,index:any) => (
-                    <div className='menu-groups' key={index} >
-                        <h3>{cardItem?.card?.card?.title}</h3>
-                        <ul>
-                            {
-                                cardItem?.card?.card?.itemCards?.map((item:any) =>{
-                                    return (
-                                        <li key={item?.card?.info?.id} >{item?.card?.info?.name} - {Math.floor(item?.card?.info?.price)/100}</li>       
-                                    )
-                                })
-                            }   
-
-                        </ul>
-                    </div>
-                ))
-            } */}
             
         </div>
     )
