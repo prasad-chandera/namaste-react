@@ -9,6 +9,7 @@ const RestaurantMenu = () => {
     const {resId} = useParams()
     const {resInfo} = useRestaurantMenu(resId)
     
+    const [isOpenIndex,setIsOpenIndex] = useState<number | boolean>(0)
     
     if(resInfo === null) return <Shimmer/>
     
@@ -22,7 +23,9 @@ const RestaurantMenu = () => {
             <h1 className='font-bold my-6 text-2xl'>{name}</h1>
             <p  className='font-medium text-lg ' > {cuisines.join(', ')} - {costForTwo}</p>
             {
-                categories?.map((category:any)=><RestaurantCategory data={category?.card?.card} key={category?.card?.card?.title}/>)
+                categories?.map((category:any, index:number)=>
+                    <RestaurantCategory data={category?.card?.card} key={category?.card?.card?.title} isOpen={isOpenIndex === index}  onToggleIsOpen={()=>{isOpenIndex === index ? setIsOpenIndex(false): setIsOpenIndex(index)}}  />
+                )
             }
             
         </div>
